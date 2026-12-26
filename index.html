@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grupo de Ofertas de Fábrica</title>
+<meta name="claude:search" content="Página de entrada para um grupo de ofertas no WhatsApp. Tem um vídeo de boas-vindas e um botão verde para entrar no grupo, voltado a farmácias, lojas de produtos naturais e profissionais de saúde.">
+<style>
+:root{--fundo:#0c4623;--texto:#fff;--destaque:#ffcd1e;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fundo) linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url(fabrica.jpg) center/cover;min-height:100vh;color:var(--texto);font-family:system-ui,sans-serif;text-align:center}
+main{max-width:420px;margin:0 auto;padding:16px}
+h1{text-shadow:0 2px 6px #000;font-size:1.35rem;color:var(--destaque);margin-bottom:12px}
+video{display:block;width:auto;max-width:100%;max-height:68vh;aspect-ratio:9/16;margin:0 auto;border-radius:16px;background:#000}
+a{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:18px;border-radius:50px;background:#25d366;color:#04210f;font-weight:800;font-size:1.15rem;text-decoration:none}
+a:focus-visible{outline:3px solid var(--destaque);outline-offset:3px}
+p{text-shadow:0 1px 4px #000;margin-top:10px;font-size:.9rem}
+.v{position:relative}
+#som{position:absolute;top:12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:12px 20px;border:0;border-radius:50px;background:var(--destaque);color:#04210f;font-weight:800;font-size:1rem;cursor:pointer}
+#som[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Falta só um passo!</h1>
+<div class="v"><video src="video.mp4" poster="capa.jpg" controls autoplay playsinline preload="metadata"></video><button id="som" type="button" hidden>🔊 Toque para ouvir</button></div>
+<a id="zap" href="https://chat.whatsapp.com/G9tpWNSMeBoGr6kIJIazAy?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21l1.700-5A9 9 0 1 1 8 19.300z"/></svg>
+ENTRAR NO GRUPO DO WHATSAPP</a>
+<p id="aviso" role="status">Ofertas de fabricantes de suplementos e fitoterápicos.</p>
+</main>
+<script>
+// Tenta tocar com som; se o navegador bloquear, toca sem som e mostra o botão.
+const v = document.querySelector("video"), som = document.getElementById("som");
+v.play().catch(() => { v.muted = true; som.hidden = false; v.play().catch(() => {}); });
+som.addEventListener("click", () => { v.muted = false; v.currentTime = 0; v.play(); });
+v.addEventListener("volumechange", () => { som.hidden = !v.muted; });
+// COLE AQUI o link de convite do grupo:
+const LINK = "https://chat.whatsapp.com/G9tpWNSMeBoGr6kIJIazAy?s=cl&p=a&iam=2";
+const b = document.getElementById("zap");
+if (LINK) b.href = LINK;
+else b.addEventListener("click", e => { e.preventDefault(); document.getElementById("aviso").textContent = "O link do grupo ainda não foi configurado."; });
+</script>
+</body>
+</html>
